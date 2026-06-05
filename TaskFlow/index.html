@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TaskFlow | Task Management</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="brand-logo">TF</div>
+        <div>
+          <p>TaskFlow</p>
+          <span>Task Management</span>
+        </div>
+      </div>
+      <nav class="nav-menu">
+        <button class="nav-item active"><i class="fa-solid fa-house"></i> Dashboard</button>
+        <button class="nav-item"><i class="fa-solid fa-list-check"></i> Tasks</button>
+        <button class="nav-item"><i class="fa-solid fa-hourglass-half"></i> Pending</button>
+        <button class="nav-item"><i class="fa-solid fa-circle-check"></i> Completed</button>
+        <button class="nav-item"><i class="fa-solid fa-gear"></i> Settings</button>
+      </nav>
+      <div class="sidebar-footer">
+        <p>TaskFlow © 2026</p>
+      </div>
+    </aside>
+
+    <main class="main-panel">
+      <header class="topbar">
+        <div class="topbar-left">
+          <h1>TaskFlow Dashboard</h1>
+          <p>Track work, prioritize tasks, and stay in flow.</p>
+        </div>
+        <div class="topbar-right">
+          <div class="search-wrapper">
+            <i class="fa-solid fa-magnifying-glass"></i>
+            <input id="globalSearch" type="search" placeholder="Search tasks..." />
+          </div>
+          <button class="icon-btn pulse"><i class="fa-regular fa-bell"></i></button>
+          <div class="avatar">
+            <img src="https://images.unsplash.com/photo-1544723795-3fb6469f5b39?auto=format&fit=crop&w=80&q=80" alt="Profile" />
+          </div>
+        </div>
+      </header>
+
+      <section class="stats-grid">
+        <article class="stat-card stat-blue animate__animated animate__fadeInUp" data-card="total">
+          <div>
+            <p>Total Tasks</p>
+            <h2 id="totalTasks">0</h2>
+          </div>
+          <i class="fa-solid fa-list-check"></i>
+        </article>
+        <article class="stat-card stat-orange animate__animated animate__fadeInUp" data-card="pending">
+          <div>
+            <p>Pending Tasks</p>
+            <h2 id="pendingTasks">0</h2>
+          </div>
+          <i class="fa-solid fa-hourglass-half"></i>
+        </article>
+        <article class="stat-card stat-green animate__animated animate__fadeInUp" data-card="completed">
+          <div>
+            <p>Completed Tasks</p>
+            <h2 id="completedTasks">0</h2>
+          </div>
+          <i class="fa-solid fa-check-circle"></i>
+        </article>
+        <article class="stat-card stat-purple animate__animated animate__fadeInUp" data-card="productivity">
+          <div>
+            <p>Productivity</p>
+            <h2 id="productivity">0%</h2>
+          </div>
+          <i class="fa-solid fa-rocket"></i>
+        </article>
+      </section>
+
+      <section class="action-panel">
+        <div class="glass-card add-task-card">
+          <div class="card-header">
+            <div>
+              <h2>Add New Task</h2>
+              <p>Create and manage your tasks in one place.</p>
+            </div>
+            <span class="badge">Fast Add</span>
+          </div>
+          <form id="taskForm">
+            <div class="form-row">
+              <label>Task Name</label>
+              <input id="taskName" type="text" placeholder="Design Portfolio Website" required />
+            </div>
+            <div class="form-row">
+              <label>Description</label>
+              <textarea id="taskDescription" rows="3" placeholder="Type a short description..."></textarea>
+            </div>
+            <div class="form-grid">
+              <div class="form-row">
+                <label>Priority</label>
+                <select id="taskPriority">
+                  <option value="High">High 🔴</option>
+                  <option value="Medium">Medium 🟠</option>
+                  <option value="Low">Low 🟢</option>
+                </select>
+              </div>
+              <div class="form-row">
+                <label>Due Date</label>
+                <input id="taskDueDate" type="date" />
+              </div>
+            </div>
+            <button type="submit" class="btn btn-primary" id="submitTask">Add Task</button>
+          </form>
+        </div>
+
+        <div class="glass-card filter-panel">
+          <div class="card-header">
+            <div>
+              <h2>Search & Filter</h2>
+              <p>Find the right task fast.</p>
+            </div>
+          </div>
+          <div class="filter-group">
+            <button class="filter-pill active" data-filter="All">All</button>
+            <button class="filter-pill" data-filter="High">High</button>
+            <button class="filter-pill" data-filter="Medium">Medium</button>
+            <button class="filter-pill" data-filter="Low">Low</button>
+            <button class="filter-pill" data-filter="Completed">Completed</button>
+          </div>
+          <div class="search-card">
+            <label>Keyword Search</label>
+            <input id="taskSearch" type="text" placeholder="Search by title or description" />
+          </div>
+          <div class="settings-small">
+            <div>
+              <h3>Theme</h3>
+              <div class="theme-palette">
+                <button class="theme-dot active" data-color="#6366F1"></button>
+                <button class="theme-dot" data-color="#8B5CF6"></button>
+                <button class="theme-dot" data-color="#22C55E"></button>
+                <button class="theme-dot" data-color="#F472B6"></button>
+                <button class="theme-dot" data-color="#F97316"></button>
+              </div>
+            </div>
+            <div>
+              <h3>Appearance</h3>
+              <label class="switch">
+                <input id="themeSwitch" type="checkbox" />
+                <span class="slider"></span>
+              </label>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="task-section">
+        <div class="section-header">
+          <div>
+            <h2>Task List</h2>
+            <p>Keep track of work items and deadlines.</p>
+          </div>
+        </div>
+        <div id="taskCards" class="task-grid"></div>
+        <div id="emptyState" class="empty-state glass-card hidden">
+          <div class="empty-art">
+            <i class="fa-regular fa-face-smile-beam"></i>
+          </div>
+          <div>
+            <h3>No Tasks Available 🚀</h3>
+            <p>Create your first task to boost productivity.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="completed-section">
+        <div class="section-header">
+          <div>
+            <h2>Completed Tasks</h2>
+            <p>Celebrating every task checked off.</p>
+          </div>
+        </div>
+        <div id="completedCards" class="completed-grid"></div>
+      </section>
+
+      <footer class="footer">
+        <p>Made with ❤️ by Lakshaya R</p>
+      </footer>
+    </main>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+  <script src="script.js"></script>
+</body>
+</html>
